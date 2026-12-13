@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CPLB 컴플라이언스 자동화 리포트</title>
+<style>
+  body {
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: #f5f7fb;
+    color: #1f2937;
+    margin: 0;
+    padding: 32px;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 24px;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 16px;
+  }
+  .header h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #111827;
+  }
+  .meta {
+    font-size: 13px;
+    color: #6b7280;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .kpi-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  }
+  .kpi-title {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 8px;
+  }
+  .kpi-num {
+    font-size: 28px;
+    font-weight: 700;
+  }
+  .kpi-sub {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 4px;
+  }
+  .ok { color: #059669; }
+  .danger { color: #dc2626; }
+  .warn { color: #d97706; }
+  .card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  }
+  .card h2 {
+    margin-top: 0;
+    font-size: 17px;
+    margin-bottom: 16px;
+    color: #111827;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 230px 1fr 110px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .bar-track {
+    background: #e5e7eb;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    background: #2563eb;
+    height: 100%;
+    border-radius: 999px;
+  }
+  .bar-value {
+    text-align: right;
+    font-weight: 600;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  th {
+    background: #f9fafb;
+    color: #374151;
+    font-weight: 600;
+  }
+  .danger-text { color: #dc2626; font-weight: 600; }
+  .warn-text { color: #d97706; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge-p1 { background: #fee2e2; color: #b91c1c; }
+  .badge-p2 { background: #fef3c7; color: #b45309; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>CPLB PB 상품 컴플라이언스 자동화 리포트</h1>
+      <div class="meta">기준일: 2026-12-13 | SQLite + SQL Window Function 분석</div>
+    </div>
+    <div class="meta">생성 시각: 2026-12-13 17:33:24</div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-title">전체 검수 대상 상품</div>
+      <div class="kpi-num">1000건</div>
+      <div class="kpi-sub">PB 4개 브랜드 / 4개 카테고리</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">정상 통과 (PASS)</div>
+      <div class="kpi-num ok">843건</div>
+      <div class="kpi-sub">통과율 84.3%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">컴플라이언스 반려 (REJECT)</div>
+      <div class="kpi-num danger">157건</div>
+      <div class="kpi-sub">반려율 15.7%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">60일 내 만료 임박 (사전경보)</div>
+      <div class="kpi-num warn">28건</div>
+      <div class="kpi-sub">현재 PASS 중 선제 갱신 필요</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. 반려(REJECT) 결함 유형 분포</h2>
+    
+        <div class="bar-row">
+            <div class="bar-label">2. 인증번호 표준 포맷 위반</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 29.3%;"></div>
+            </div>
+            <div class="bar-value">46건 (29.3%)</div>
+        </div>
+        
+        <div class="bar-row">
+            <div class="bar-label">1. 필수 인증번호 누락</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 28.03%;"></div>
+            </div>
+            <div class="bar-value">44건 (28.03%)</div>
+        </div>
+        
+        <div class="bar-row">
+            <div class="bar-label">3. 인증 유효기간 만료</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 23.57%;"></div>
+            </div>
+            <div class="bar-value">37건 (23.57%)</div>
+        </div>
+        
+        <div class="bar-row">
+            <div class="bar-label">4. 법적 금지어(과대광고) 포함</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 19.11%;"></div>
+            </div>
+            <div class="bar-value">30건 (19.11%)</div>
+        </div>
+        
+  </div>
+
+  <div class="card">
+    <h2>2. 브랜드 × 카테고리 리스크 상위 TOP 8 (SQL Window Function 분석)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>리스크 순위</th>
+          <th>브랜드</th>
+          <th>카테고리</th>
+          <th>전체 상품</th>
+          <th>반려 건수</th>
+          <th>반려율</th>
+          <th>전체 반려 중 비중</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+            <td><strong>#1</strong></td>
+            <td>비타할로</td>
+            <td>신선/가공식품</td>
+            <td>57</td>
+            <td class="danger-text">14</td>
+            <td><strong>24.56%</strong></td>
+            <td>8.92%</td>
+        </tr>
+        
+        <tr>
+            <td><strong>#2</strong></td>
+            <td>코멧</td>
+            <td>반려동물용품</td>
+            <td>47</td>
+            <td class="danger-text">10</td>
+            <td><strong>21.28%</strong></td>
+            <td>6.37%</td>
+        </tr>
+        
+        <tr>
+            <td><strong>#3</strong></td>
+            <td>코멧</td>
+            <td>생활/주방용품</td>
+            <td>71</td>
+            <td class="danger-text">15</td>
+            <td><strong>21.13%</strong></td>
+            <td>9.55%</td>
+        </tr>
+        
+        <tr>
+            <td><strong>#4</strong></td>
+            <td>곰곰</td>
+            <td>반려동물용품</td>
+            <td>67</td>
+            <td class="danger-text">13</td>
+            <td><strong>19.4%</strong></td>
+            <td>8.28%</td>
+        </tr>
+        
+        <tr>
+            <td><strong>#5</strong></td>
+            <td>탐사</td>
+            <td>반려동물용품</td>
+            <td>59</td>
+            <td class="danger-text">10</td>
+            <td><strong>16.95%</strong></td>
+            <td>6.37%</td>
+        </tr>
+        
+        <tr>
+            <td><strong>#5</strong></td>
+            <td>탐사</td>
+            <td>신선/가공식품</td>
+            <td>59</td>
+            <td class="danger-text">10</td>
+            <td><strong>16.95%</strong></td>
+            <td>6.37%</td>
+        </tr>
+        
+        <tr>
+            <td><strong>#7</strong></td>
+            <td>비타할로</td>
+            <td>생활/주방용품</td>
+            <td>68</td>
+            <td class="danger-text">11</td>
+            <td><strong>16.18%</strong></td>
+            <td>7.01%</td>
+        </tr>
+        
+        <tr>
+            <td><strong>#8</strong></td>
+            <td>비타할로</td>
+            <td>반려동물용품</td>
+            <td>60</td>
+            <td class="danger-text">9</td>
+            <td><strong>15.0%</strong></td>
+            <td>5.73%</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>3. 우선 조치 필요 반려 상품 샘플 (상위 10건)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>우선순위</th>
+          <th>상품ID</th>
+          <th>브랜드</th>
+          <th>상품명</th>
+          <th>결함 유형</th>
+          <th>권장 조치</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+            <td><span class="badge badge-p1">P1-긴급</span></td>
+            <td>CPLB-0047</td>
+            <td>곰곰</td>
+            <td>곰곰 신선 기획상품 47호</td>
+            <td>1. 필수 인증번호 누락</td>
+            <td>필수 KC인증번호 보완 요청 및 판매 보류</td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge badge-p1">P1-긴급</span></td>
+            <td>CPLB-0086</td>
+            <td>곰곰</td>
+            <td>곰곰 신선 기획상품 86호</td>
+            <td>4. 법적 금지어(과대광고) 포함</td>
+            <td>상세페이지 금지어 즉시 삭제 및 법무 재검수</td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge badge-p1">P1-긴급</span></td>
+            <td>CPLB-0193</td>
+            <td>곰곰</td>
+            <td>곰곰 신선 기획상품 193호</td>
+            <td>4. 법적 금지어(과대광고) 포함</td>
+            <td>상세페이지 금지어 즉시 삭제 및 법무 재검수</td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge badge-p1">P1-긴급</span></td>
+            <td>CPLB-0286</td>
+            <td>곰곰</td>
+            <td>곰곰 반려동물용품 기획상품 286호</td>
+            <td>4. 법적 금지어(과대광고) 포함</td>
+            <td>상세페이지 금지어 즉시 삭제 및 법무 재검수</td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge badge-p1">P1-긴급</span></td>
+            <td>CPLB-0354</td>
+            <td>곰곰</td>
+            <td>곰곰 신선 기획상품 354호</td>
+            <td>1. 필수 인증번호 누락</td>
+            <td>필수 KC인증번호 보완 요청 및 판매 보류</td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge badge-p1">P1-긴급</span></td>
+            <td>CPLB-0424</td>
+            <td>곰곰</td>
+            <td>곰곰 반려동물용품 기획상품 424호</td>
+            <td>1. 필수 인증번호 누락</td>
+            <td>필수 KC인증번호 보완 요청 및 판매 보류</td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge badge-p1">P1-긴급</span></td>
+            <td>CPLB-0455</td>
+            <td>곰곰</td>
+            <td>곰곰 반려동물용품 기획상품 455호</td>
+            <td>1. 필수 인증번호 누락</td>
+            <td>필수 KC인증번호 보완 요청 및 판매 보류</td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge badge-p1">P1-긴급</span></td>
+            <td>CPLB-0498</td>
+            <td>곰곰</td>
+            <td>곰곰 신선 기획상품 498호</td>
+            <td>1. 필수 인증번호 누락</td>
+            <td>필수 KC인증번호 보완 요청 및 판매 보류</td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge badge-p1">P1-긴급</span></td>
+            <td>CPLB-0524</td>
+            <td>곰곰</td>
+            <td>곰곰 반려동물용품 기획상품 524호</td>
+            <td>1. 필수 인증번호 누락</td>
+            <td>필수 KC인증번호 보완 요청 및 판매 보류</td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge badge-p1">P1-긴급</span></td>
+            <td>CPLB-0536</td>
+            <td>곰곰</td>
+            <td>곰곰 건강기능식품 기획상품 536호</td>
+            <td>1. 필수 인증번호 누락</td>
+            <td>필수 KC인증번호 보완 요청 및 판매 보류</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>4. 향후 60일 이내 인증 만료 임박 사전 경보 (상위 8건)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>상품ID</th>
+          <th>브랜드</th>
+          <th>상품명</th>
+          <th>인증번호</th>
+          <th>만료예정일</th>
+          <th>잔여일</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+            <td>CPLB-0489</td>
+            <td>코멧</td>
+            <td>코멧 반려동물용품 기획상품 489호</td>
+            <td>KC-2026-33292</td>
+            <td>2027-01-13</td>
+            <td class="warn-text"><strong>D-31</strong></td>
+        </tr>
+        
+        <tr>
+            <td>CPLB-0950</td>
+            <td>코멧</td>
+            <td>코멧 건강기능식품 기획상품 950호</td>
+            <td>KC-2026-93021</td>
+            <td>2027-01-13</td>
+            <td class="warn-text"><strong>D-31</strong></td>
+        </tr>
+        
+        <tr>
+            <td>CPLB-0113</td>
+            <td>탐사</td>
+            <td>탐사 신선 기획상품 113호</td>
+            <td>KC-2026-30517</td>
+            <td>2027-01-14</td>
+            <td class="warn-text"><strong>D-32</strong></td>
+        </tr>
+        
+        <tr>
+            <td>CPLB-0447</td>
+            <td>곰곰</td>
+            <td>곰곰 반려동물용품 기획상품 447호</td>
+            <td>KC-2026-76692</td>
+            <td>2027-01-14</td>
+            <td class="warn-text"><strong>D-32</strong></td>
+        </tr>
+        
+        <tr>
+            <td>CPLB-0623</td>
+            <td>탐사</td>
+            <td>탐사 신선 기획상품 623호</td>
+            <td>KC-2026-15475</td>
+            <td>2027-01-17</td>
+            <td class="warn-text"><strong>D-35</strong></td>
+        </tr>
+        
+        <tr>
+            <td>CPLB-0078</td>
+            <td>곰곰</td>
+            <td>곰곰 건강기능식품 기획상품 78호</td>
+            <td>KC-2026-72518</td>
+            <td>2027-01-18</td>
+            <td class="warn-text"><strong>D-36</strong></td>
+        </tr>
+        
+        <tr>
+            <td>CPLB-0307</td>
+            <td>비타할로</td>
+            <td>비타할로 생활 기획상품 307호</td>
+            <td>KC-2026-42512</td>
+            <td>2027-01-18</td>
+            <td class="warn-text"><strong>D-36</strong></td>
+        </tr>
+        
+        <tr>
+            <td>CPLB-0194</td>
+            <td>코멧</td>
+            <td>코멧 생활 기획상품 194호</td>
+            <td>KC-2026-25726</td>
+            <td>2027-01-19</td>
+            <td class="warn-text"><strong>D-37</strong></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>
