@@ -148,6 +148,7 @@ python step4_web_dashboard.py
 <img width="472" height="867" alt="스크린샷 2026-12-14 161654" src="https://github.com/user-attachments/assets/0eb4b560-7b25-4cad-bf27-be77daeeb183" />
  
  -모델선택
+
 (4) 
 
 <img width="472" height="866" alt="스크린샷 2026-12-14 161802" src="https://github.com/user-attachments/assets/28369d76-87f8-4f18-a2ac-cd97d0f91057" /> 
