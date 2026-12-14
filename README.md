@@ -135,14 +135,11 @@ python step4_web_dashboard.py
 ---
 
 ## 6. 시연 및 포트폴리오 활용 포인트
-<img width="1910" height="868" alt="스크린샷 2026-12-14 141208" src="https://github.com/user-attachments/assets/77710a92-246b-4a5b-a9d3-08e2e6855da5" />
--메인화면
+<img width="1910" height="868" alt="스크린샷 2026-12-14 141208" src="https://github.com/user-attachments/assets/77710a92-246b-4a5b-a9d3-08e2e6855da5" /> -메인화면
 
-<img width="472" height="520" alt="스크린샷 2026-12-14 141219" src="https://github.com/user-attachments/assets/1209299b-4073-44bc-b4a7-e3bb37b1929a" />
--모델선택
+<img width="472" height="520" alt="스크린샷 2026-12-14 141219" src="https://github.com/user-attachments/assets/1209299b-4073-44bc-b4a7-e3bb37b1929a" /> -모델선택
 
-<img width="1908" height="868" alt="스크린샷 2026-12-14 141312" src="https://github.com/user-attachments/assets/2f5ea4ac-de68-42da-813f-b911495dee2f" />
--자연어 처리 시연
+<img width="1908" height="868" alt="스크린샷 2026-12-14 141312" src="https://github.com/user-attachments/assets/2f5ea4ac-de68-42da-813f-b911495dee2f" /> -자연어 처리 시연
 
 - **정적 리포트 확인:** `reports/cplb_compliance_dashboard.html` 파일을 열어 오프라인 요약 대시보드 확인
 - **실시간 인터랙티브 시연:** `python step4_web_dashboard.py` 실행 후 좌측 대시보드와 우측 AI 자연어 채팅 연동을 실시간으로 시연 가능
