@@ -139,8 +139,8 @@ python step4_web_dashboard.py
 (2) <img width="1911" height="872" alt="스크린샷 2026-12-14 161642" src="https://github.com/user-attachments/assets/e0e96a50-635f-404a-97c0-5ae1d1d7ef18" />
 -메인화면
 
-(3) <img width="472" height="867" alt="스크린샷 2026-12-14 161654" src="https://github.com/user-attachments/assets/0eb4b560-7b25-4cad-bf27-be77daeeb183" />
- -모델선택
+<img width="472" height="867" alt="스크린샷 2026-12-14 161654" src="https://github.com/user-attachments/assets/0eb4b560-7b25-4cad-bf27-be77daeeb183" />
+(3) -모델선택
 
 (4) <img width="1905" height="871" alt="스크린샷 2026-12-14 161743" src="https://github.com/user-attachments/assets/247cecdb-da6c-482b-988a-23973ebb6405" />
 (5) <img width="1910" height="872" alt="스크린샷 2026-12-14 161754" src="https://github.com/user-attachments/assets/5eb08f8d-eeab-4cf2-a247-eeeb2e26e78a" />
