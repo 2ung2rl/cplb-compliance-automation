@@ -143,4 +143,3 @@ python step4_web_dashboard.py
 
 - **정적 리포트 확인:** `reports/cplb_compliance_dashboard.html` 파일을 열어 오프라인 요약 대시보드 확인
 - **실시간 인터랙티브 시연:** `python step4_web_dashboard.py` 실행 후 좌측 대시보드와 우측 AI 자연어 채팅 연동을 실시간으로 시연 가능
-- *(Tip: GitHub 업로드 시 대시보드 캡처 이미지 및 MCP 자연어 질의 결과 캡처 이미지를 추가하면 면접관/서류 검토자의 가독성을 더욱 높일 수 있습니다.)*
