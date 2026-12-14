@@ -135,11 +135,17 @@ python step4_web_dashboard.py
 ---
 
 ## 6. 시연 및 포트폴리오 활용 포인트
-<img width="1910" height="868" alt="스크린샷 2026-12-14 141208" src="https://github.com/user-attachments/assets/77710a92-246b-4a5b-a9d3-08e2e6855da5" /> -메인화면
+(1) <img width="1910" height="868" alt="스크린샷 2026-12-14 141208" src="https://github.com/user-attachments/assets/77710a92-246b-4a5b-a9d3-08e2e6855da5" />
+(2) <img width="1911" height="872" alt="스크린샷 2026-12-14 161642" src="https://github.com/user-attachments/assets/e0e96a50-635f-404a-97c0-5ae1d1d7ef18" />
+-메인화면
 
-<img width="472" height="520" alt="스크린샷 2026-12-14 141219" src="https://github.com/user-attachments/assets/1209299b-4073-44bc-b4a7-e3bb37b1929a" /> -모델선택
+(3) <img width="472" height="867" alt="스크린샷 2026-12-14 161654" src="https://github.com/user-attachments/assets/0eb4b560-7b25-4cad-bf27-be77daeeb183" />
+ -모델선택
 
-<img width="1908" height="868" alt="스크린샷 2026-12-14 141312" src="https://github.com/user-attachments/assets/b97e73d8-33d5-4071-a9be-0ec2f8c25ccb" /> -자연어 처리 시연
+(4) <img width="1905" height="871" alt="스크린샷 2026-12-14 161743" src="https://github.com/user-attachments/assets/247cecdb-da6c-482b-988a-23973ebb6405" />
+(5) <img width="1910" height="872" alt="스크린샷 2026-12-14 161754" src="https://github.com/user-attachments/assets/5eb08f8d-eeab-4cf2-a247-eeeb2e26e78a" />
+(6) <img width="472" height="866" alt="스크린샷 2026-12-14 161802" src="https://github.com/user-attachments/assets/28369d76-87f8-4f18-a2ac-cd97d0f91057" />
+-자연어 처리 시연
 
 - **정적 리포트 확인:** `reports/cplb_compliance_dashboard.html` 파일을 열어 오프라인 요약 대시보드 확인
 - **실시간 인터랙티브 시연:** `python step4_web_dashboard.py` 실행 후 좌측 대시보드와 우측 AI 자연어 채팅 연동을 실시간으로 시연 가능
